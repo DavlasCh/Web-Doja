@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificaciones - DOJA S.A.S - Acreditaciones y Avales de Calidad</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #ffc107;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            background-color: var(--primary-color) !important;
+        }
+
+        .navbar-light .navbar-nav .nav-link {
+            color: white !important;
+        }
+
+        .navbar-light .navbar-nav .nav-link:hover,
+        .navbar-light .navbar-nav .nav-link.active {
+            color: var(--secondary-color) !important;
+        }
+
+        .navbar-light .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .navbar-light .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand img:hover {
+            transform: scale(1.05);
+        }
+
+        .onac-badge {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--primary-color);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb-custom {
+            background: var(--light-bg);
+            padding: 1rem 0;
+            margin-bottom: 0;
+        }
+
+        .breadcrumb-custom .breadcrumb {
+            background: none;
+            margin-bottom: 0;
+        }
+
+        .breadcrumb-custom .breadcrumb-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb-custom .breadcrumb-item.active {
+            color: #6c757d;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .certifications-hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 8rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certifications-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .certifications-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== UTILIDADES ===== */
+        .bg-light-custom {
+            background-color: var(--light-bg);
+        }
+
+        .section-title {
+            font-family: "Montserrat", sans-serif;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--secondary-color), #ffb300);
+            border-radius: 2px;
+        }
+
+        .text-primary-custom {
+            color: var(--primary-color) !important;
+        }
+
+        /* ===== BOTONES ===== */
+        .btn-custom-primary {
+            background: linear-gradient(135deg, var(--secondary-color), #ffb300);
+            border: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-custom-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.6);
+            color: var(--dark-text);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid white;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* ===== CERTIFICATION CARDS ===== */
+        .certification-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+        }
+
+        .certification-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(44, 90, 160, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .certification-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary-color);
+        }
+
+        .certification-card:hover::before {
+            left: 100%;
+        }
+
+        .cert-header {
+            background: linear-gradient(135deg, var(--primary-color), #1e3d72);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .cert-logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cert-body {
+            padding: 2rem;
+        }
+
+        .cert-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .cert-info {
+            margin-bottom: 1rem;
+        }
+
+        .cert-info span {
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .cert-description {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-badge {
+            background: linear-gradient(135deg, var(--secondary-color), #ffb300);
+            color: var(--dark-text);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* ===== FEATURED CERTIFICATION ===== */
+        .featured-cert {
+            background: linear-gradient(135deg, var(--primary-color), #1e3d72);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-cert::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .featured-cert .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== BENEFITS SECTION ===== */
+        .benefit-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary-color);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary-color), #ffb300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: var(--dark-text);
+        }
+
+        /* ===== WHATSAPP BUTTON ===== */
+        .whatsapp-float {
+        position: fixed;
+        width: 60px;
+        height: 60px;
+        bottom: 20px;
+        left: 20px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 1.5rem;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        animation: pulse 2s infinite;
+        transition: var(--transition-smooth);
+      }
+
+      .whatsapp-float:hover {
+        background-color: #1da851;
+        color: white;
+        transform: scale(1.1);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+        }
+        70% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+        /* ===== ANIMACIONES ===== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .certifications-hero {
+                padding: 6rem 0 4rem;
+            }
+
+            .featured-cert {
+                padding: 2rem;
+            }
+        }
+
+        .hover-warning:hover {
+            color: var(--secondary-color) !important;
+            transition: color 0.3s ease;
+        }
+
+        /* ===== DOWNLOAD SECTION ===== */
+        .download-section {
+            background: var(--light-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px dashed var(--primary-color);
+        }
+
+        .download-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+    </style>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Certificaciones de DOJA S.A.S: Acreditación ONAC 24-OIN-059, ISO 27001, NFPA 30, MinMinas. Respaldos de calidad en inspección de estaciones de servicio." />
+    <meta name="keywords" content="certificaciones DOJA SAS, ONAC 24-OIN-059, ISO 27001, NFPA 30, MinMinas, acreditaciones inspección" />
+    <meta name="author" content="DOJA S.A.S" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Certificaciones - DOJA S.A.S" />
+    <meta property="og:description" content="Conoce nuestras certificaciones y acreditaciones que respaldan la calidad de nuestros servicios." />
+    <meta property="og:type" content="website" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="DOJA S.A.S" />
+            </a>
+
+            <div class="d-none d-lg-flex align-items-center me-4">
+                <span class="onac-badge me-3">
+                    <i class="fas fa-certificate me-1"></i>
+                    ONAC 24-OIN-059
+                </span>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Servicios.html">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Certificaciones.html">Certificaciones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contacto.html">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-custom">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="index.html">
+                            <i class="fas fa-home me-1"></i>
+                            Inicio
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">Certificaciones</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="certifications-hero">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-4 animate-on-scroll">
+                Nuestras <span class="text-warning">Certificaciones</span>
+            </h1>
+            <p class="lead mb-4 animate-on-scroll">
+                En DOJA S.A.S nos comprometemos con la excelencia y la calidad. Por eso, contamos con 
+                <br>certificaciones nacionales e internacionales que respaldan nuestros procesos y servicios.
+            </p>
+            <div class="animate-on-scroll">
+                <a href="#certificaciones" class="btn btn-custom-primary btn-lg me-3">
+                    <i class="fas fa-certificate me-2"></i>
+                    Ver certificaciones
+                </a>
+                <a href="#descargas" class="btn btn-outline-custom btn-lg">
+                    <i class="fas fa-download me-2"></i>
+                    Descargar documentos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificación Destacada ONAC -->
+    <section class="py-5">
+        <div class="container">
+            <div class="featured-cert animate-on-scroll">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h2 class="display-5 fw-bold mb-3">
+                            <i class="fas fa-award me-3"></i>
+                            Acreditación ONAC 24-OIN-059
+                        </h2>
+                        <p class="lead mb-4">
+                            Somos un Organismo de Inspección Tipo A acreditado por el Organismo Nacional de Acreditación de Colombia (ONAC) 
+                            para realizar inspecciones de instalaciones de gas combustible bajo la norma ISO/IEC 17020:2012.
+                        </p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Vigencia:</strong> 2024 - 2027</p>
+                                <p><strong>Norma:</strong> ISO/IEC 17020:2012</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Tipo:</strong> Organismo de Inspección Tipo A</p>
+                                <p><strong>Código:</strong> 24-OIN-059</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-center">
+                        <div class="cert-logo" style="width: 120px; height: 120px; font-size: 3rem;">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listado de Certificaciones -->
+    <section id="certificaciones" class="py-5 bg-light-custom">
+        <div class="container">
+            <h2 class="section-title text-center animate-on-scroll">
+                Certificaciones y Acreditaciones
+            </h2>
+            
+            <div class="row g-4">
+                <!-- Certificación ISO 27001 -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="certification-card">
+                        <div class="cert-header">
+                            <div class="cert-logo">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4 class="mb-0">ISO 27001</h4>
+                        </div>
+                        <div class="cert-body">
+                            <h5 class="cert-title">Seguridad de la Información</h5>
+                            <div class="cert-info">
+                                <p><span>Organismo:</span> International Organization for Standardization</p>
+                                <p><span>Vigencia:</span> 2023 - 2026</p>
+                            </div>
+                            <p class="cert-description">
+                                Certificación que garantiza la implementación de un sistema de gestión de seguridad 
+                                de la información robusto y confiable.
+                            </p>
+                            <span class="cert-badge">Vigente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificación NFPA 30 -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="certification-card">
+                        <div class="cert-header">
+                            <div class="cert-logo">
+                                <i class="fas fa-fire-extinguisher"></i>
+                            </div>
+                            <h4 class="mb-0">NFPA 30</h4>
+                        </div>
+                        <div class="cert-body">
+                            <h5 class="cert-title">Código de Líquidos Inflamables</h5>
+                            <div class="cert-info">
+                                <p><span>Organismo:</span> National Fire Protection Association</p>
+                                <p><span>Vigencia:</span> 2024 - 2027</p>
+                            </div>
+                            <p class="cert-description">
+                                Cumplimiento con las normativas internacionales para el manejo seguro de líquidos 
+                                inflamables y combustibles.
+                            </p>
+                            <span class="cert-badge">Vigente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificación MinMinas -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="certification-card">
+                        <div class="cert-header">
+                            <div class="cert-logo">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <h4 class="mb-0">MinMinas</h4>
+                        </div>
+                        <div class="cert-body">
+                            <h5 class="cert-title">Resolución 40198 de 2021</h5>
+                            <div class="cert-info">
+                                <p><span>Organismo:</span> Ministerio de Minas y Energía</p>
+                                <p><span>Vigencia:</span> 2024 - 2027</p>
+                            </div>
+                            <p class="cert-description">
+                                Autorización para realizar inspecciones técnicas en estaciones de servicio 
+                                según la normatividad colombiana.
+                            </p>
+                            <span class="cert-badge">Vigente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificación RETIE -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="certification-card">
+                        <div class="cert-header">
+                            <div class="cert-logo">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h4 class="mb-0">RETIE</h4>
+                        </div>
+                        <div class="cert-body">
+                            <h5 class="cert-title">Reglamento Técnico de Instalaciones Eléctricas</h5>
+                            <div class="cert-info">
+                                <p><span>Organismo:</span> Ministerio de Minas y Energía</p>
+                                <p><span>Vigencia:</span> 2024 - 2026</p>
+                            </div>
+                            <p class="cert-description">
+                                Certificación para realizar verificaciones de conductividad y sistemas 
+                                eléctricos en instalaciones petroleras.
+                            </p>
+                            <span class="cert-badge">Vigente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificación Calibex 3D -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="certification-card">
+                        <div class="cert-header">
+                            <div class="cert-logo">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <h4 class="mb-0">Calibex 3D</h4>
+                        </div>
+                        <div class="cert-body">
+                            <h5 class="cert-title">Tecnología de Aforo Láser</h5>
+                            <div class="cert-info">
+                                <p><span>Organismo:</span> Calibex Technologies</p>
+                                <p><span>Vigencia:</span> 2024 - 2025</p>
+                            </div>
+                            <p class="cert-description">
+                                Certificación en el uso de tecnología Calibex 3D para medición precisa 
+                                de capacidad de tanques con precisión del 0.2%.
+                            </p>
+                            <span class="cert-badge">Vigente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificación Tanknology -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="certification-card">
+                        <div class="cert-header">
+                            <div class="cert-logo">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h4 class="mb-0">Tanknology</h4>
+                        </div>
+                        <div class="cert-body">
+                            <h5 class="cert-title">Tecnologías de Inspección Avanzada</h5>
+                            <div class="cert-info">
+                                <p><span>Organismo:</span> Tanknology Inc.</p>
+                                <p><span>Vigencia:</span> 2023 - 2026</p>
+                            </div>
+                            <p class="cert-description">
+                                Alianza estratégica y certificación en tecnologías avanzadas para 
+                                prolongar la vida útil de tanques subterráneos.
+                            </p>
+                            <span class="cert-badge">Vigente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios para el Cliente -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center animate-on-scroll">
+                Beneficios para Nuestros Clientes
+            </h2>
+            <p class="text-center text-muted mb-5 animate-on-scroll">
+                Gracias a nuestras certificaciones, garantizamos procesos seguros, productos de alta calidad 
+                y cumplimiento con las normativas nacionales e internacionales.
+            </p>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h5 class="mb-3">Calidad Garantizada</h5>
+                        <p class="text-muted">
+                            Nuestras certificaciones ISO y ONAC garantizan procesos de calidad 
+                            y resultados confiables en cada inspección.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5 class="mb-3">Seguridad Integral</h5>
+                        <p class="text-muted">
+                            Cumplimiento con normativas NFPA 30 y RETIE para garantizar 
+                            la máxima seguridad en todas las instalaciones.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <h5 class="mb-3">Cumplimiento Legal</h5>
+                        <p class="text-muted">
+                            Respaldo de MinMinas y autoridades competentes para operar 
+                            con total tranquilidad y cumplimiento normativo.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 animate-on-scroll">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h5 class="mb-3">Tecnología Avanzada</h5>
+                        <p class="text-muted">
+                            Equipos y metodologías de última generación respaldados 
+                            por certificaciones internacionales especializadas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Descargas -->
+    <section id="descargas" class="py-5 bg-light-custom">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="download-section animate-on-scroll">
+                        <div class="download-icon">
+                            <i class="fas fa-file-download"></i>
+                        </div>
+                        <h3 class="mb-3">Documentos de Certificación</h3>
+                        <p class="text-muted mb-4">
+                            Descarga nuestros certificados oficiales y documentos de acreditación 
+                            para verificar la validez de nuestras certificaciones.
+                        </p>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <a href="certificados/ONAC-24-OIN-059.pdf" 
+                                   class="btn btn-custom-primary w-100" target="_blank">
+                                    <i class="fas fa-certificate me-2"></i>
+                                    Certificado ONAC
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="certificados/ISO-27001.pdf" 
+                                   class="btn btn-outline-primary w-100" target="_blank">
+                                    <i class="fas fa-shield-alt me-2"></i>
+                                    Certificado ISO 27001
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="certificados/NFPA-30.pdf" 
+                                   class="btn btn-outline-primary w-100" target="_blank">
+                                    <i class="fas fa-fire-extinguisher me-2"></i>
+                                    Certificado NFPA 30
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="certificados/MinMinas-40198.pdf" 
+                                   class="btn btn-outline-primary w-100" target="_blank">
+                                    <i class="fas fa-industry me-2"></i>
+                                    Resolución MinMinas
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="certificados/DOJA-Certificaciones-Completas.zip" 
+                               class="btn btn-warning btn-lg" target="_blank">
+                                <i class="fas fa-download me-2"></i>
+                                Descargar Todas las Certificaciones
+                            </a>
+                        </div>
+                        
+                        <small class="text-muted d-block mt-3">
+                            * Los certificados están en formato PDF. Para verificar su autenticidad, 
+                            consulte directamente con los organismos certificadores.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casos de Éxito -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center animate-on-scroll">
+                Casos de Éxito
+            </h2>
+            <p class="text-center text-muted mb-5 animate-on-scroll">
+                Nuestras certificaciones nos han permitido lograr hitos importantes 
+                y brindar servicios de excelencia a clientes reconocidos.
+            </p>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 animate-on-scroll">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h5 class="mb-3">+3,000 Tanques Inspeccionados</h5>
+                        <p class="text-muted">
+                            Gracias a nuestra acreditación ONAC, hemos inspeccionado exitosamente 
+                            más de 3,000 tanques en todo el territorio nacional.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 animate-on-scroll">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h5 class="mb-3">Clientes de Renombre</h5>
+                        <p class="text-muted">
+                            Nuestras certificaciones nos han permitido trabajar con empresas 
+                            como Terpel, Chevron, Primax y otras reconocidas del sector.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 animate-on-scroll">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h5 class="mb-3">27 Años de Experiencia</h5>
+                        <p class="text-muted">
+                            Más de dos décadas manteniendo y renovando nuestras certificaciones, 
+                            demostrando compromiso continuo con la excelencia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 animate-on-scroll">
+                    <h2 class="display-5 fw-bold mb-4">
+                        ¿Necesitas verificar nuestras certificaciones?
+                    </h2>
+                    <p class="lead mb-4">
+                        Nuestro equipo está disponible para proporcionarte información adicional 
+                        sobre nuestras acreditaciones y cómo estas benefician tu proyecto.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="https://api.whatsapp.com/send?phone=+573112438979&text=Hola,%20DOJA%20SAS.%20Necesito%20información%20sobre%20certificaciones." 
+                           class="btn btn-warning btn-lg" target="_blank">
+                            <i class="fab fa-whatsapp me-2"></i>
+                            Consultar certificaciones
+                        </a>
+                        <a href="mailto:inspecciones@doja.com.co?subject=Consulta sobre Certificaciones" 
+                           class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-envelope me-2"></i>
+                            Enviar consulta
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="text-warning mb-4">
+                        <i class="fas fa-phone me-2"></i>
+                        Contáctanos
+                    </h5>
+                    <div class="mb-3">
+                        <i class="fas fa-phone me-2 text-warning"></i>
+                        <a href="https://api.whatsapp.com/send?phone=+573112438979" 
+                           class="text-light text-decoration-none" target="_blank">311 243 89 79</a>
+                    </div>
+                    <div class="mb-3">
+                        <i class="fas fa-envelope me-2 text-warning"></i>
+                        <div>
+                            <a href="mailto:inspecciones@doja.com.co" class="text-light text-decoration-none">inspecciones@doja.com.co</a><br>
+                            <a href="mailto:gerencia@doja.com.co" class="text-light text-decoration-none">gerencia@doja.com.co</a><br>
+                            <a href="mailto:CarlosA.Jaimes@doja.com.co" class="text-light text-decoration-none">CarlosA.Jaimes@doja.com.co</a>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <i class="fas fa-map-marker-alt me-2 text-warning"></i>
+                        <span>Calle 127 # 48-63 Piso 2<br>Bogotá - Colombia</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="text-warning mb-4">Certificaciones Principales</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-certificate me-2 text-warning"></i>
+                            ONAC 24-OIN-059
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-shield-alt me-2 text-warning"></i>
+                            ISO 27001:2022
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-fire-extinguisher me-2 text-warning"></i>
+                            NFPA 30
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-industry me-2 text-warning"></i>
+                            MinMinas Resolución 40198
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-bolt me-2 text-warning"></i>
+                            RETIE
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="text-warning mb-4">Accesos Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="Index.html" class="text-light text-decoration-none hover-warning">
+                                <i class="fas fa-home me-2 text-warning"></i>
+                                Inicio
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="Servicios.html" class="text-light text-decoration-none hover-warning">
+                                <i class="fas fa-cogs me-2 text-warning"></i>
+                                Servicios
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="Contacto.html" class="text-light text-decoration-none hover-warning">
+                                <i class="fas fa-envelope me-2 text-warning"></i>
+                                Contacto
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="Certificaciones.html" class="text-light text-decoration-none hover-warning">
+                                <i class="fas fa-certificate me-2 text-warning"></i>
+                                Certificaciones
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <h6 class="text-warning mb-2">Síguenos</h6>
+                        <div class="d-flex gap-3">
+                            <a href="https://www.facebook.com/DojaTanknology" target="_blank" 
+                               class="text-light fs-4 hover-warning">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/doja-tanknology-1626921a5" target="_blank" 
+                               class="text-light fs-4 hover-warning">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-light fs-4 hover-warning">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="mailto:gerencia@doja.com.co" class="text-light fs-4 hover-warning">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-secondary">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">
+                        &copy; 2025 DOJA S.A.S. Todos los derechos reservados. 
+                        Diseñado por <a href="https://www.paginartia.com" class="text-warning">Paginartia</a>
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="politicas.html" class="text-light text-decoration-none me-3 hover-warning">
+                        Política de privacidad
+                    </a>
+                    <a href="index.html" class="text-light text-decoration-none hover-warning">
+                        Volver al inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a
+      href="https://api.whatsapp.com/send?phone=+573112438979&text=Hola,%20DOJA%20SAS.%20Necesito%20información."
+      target="_blank"
+      class="whatsapp-float"
+      title="Contactar por WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // ===== ANIMACIÓN AL HACER SCROLL =====
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        // ===== SMOOTH SCROLLING =====
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const navbarHeight = document.querySelector('.navbar').offsetHeight || 80;
+                        const targetPosition = target.offsetTop - navbarHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // ===== NAVBAR ACTIVO =====
+        function initNavbarActiveState() {
+            window.addEventListener('scroll', function() {
+                let current = '';
+                const sections = document.querySelectorAll('section[id]');
+
+                sections.forEach(section => {
+                    const sectionTop = section.getBoundingClientRect().top;
+                    if (sectionTop <= 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // ===== EFECTOS HOVER PARA TARJETAS =====
+        function initCardEffects() {
+            document.querySelectorAll('.certification-card, .benefit-item').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        }
+
+        // ===== ANIMACIÓN DE ICONOS =====
+        function initIconEffects() {
+            document.querySelectorAll('.cert-logo, .benefit-icon').forEach(icon => {
+                icon.addEventListener('mouseenter', function() {
+                    const iconElement = this.querySelector('i');
+                    if (iconElement) {
+                        iconElement.style.transform = 'rotate(360deg)';
+                        iconElement.style.transition = 'transform 0.6s ease';
+                    }
+                });
+
+                icon.addEventListener('mouseleave', function() {
+                    const iconElement = this.querySelector('i');
+                    if (iconElement) {
+                        iconElement.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+        }
+
+        // ===== TRACKING DE EVENTOS =====
+        function initCertificationsTracking() {
+            // Tracking de descargas de certificados
+            document.querySelectorAll('a[href*=".pdf"], a[href*=".zip"]').forEach(link => {
+                link.addEventListener('click', function() {
+                    const fileName = this.href.split('/').pop();
+                    
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'file_download', {
+                            event_category: 'certifications',
+                            event_label: fileName
+                        });
+                    }
+                    
+                    console.log(`Certificate downloaded: ${fileName}`);
+                });
+            });
+            
+            // Tracking de clicks en WhatsApp desde certificaciones
+            document.querySelectorAll('a[href*="whatsapp"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'whatsapp_click', {
+                            event_category: 'certifications',
+                            event_label: 'certification_inquiry'
+                        });
+                    }
+                    
+                    console.log('WhatsApp clicked from certifications page');
+                });
+            });
+        }
+
+        // ===== VERIFICACIÓN DE CERTIFICADOS =====
+        function initCertificateVerification() {
+            // Agregar tooltips informativos
+            const certCards = document.querySelectorAll('.certification-card');
+            certCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('.cert-title').textContent;
+                    console.log(`Viewing details for: ${title}`);
+                });
+            });
+        }
+
+        // ===== INICIALIZACIÓN =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Funciones principales
+            initSmoothScrolling();
+            initNavbarActiveState();
+            
+            // Efectos visuales
+            initCardEffects();
+            initIconEffects();
+            
+            // Características específicas
+            initCertificationsTracking();
+            initCertificateVerification();
+            
+            // Animación inicial
+            animateOnScroll();
+            
+            console.log('Certifications page initialized successfully');
+        });
+
+        // Event listeners
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Exportar funciones útiles
+        window.DOJACertifications = {
+            animateOnScroll: animateOnScroll,
+            initSmoothScrolling: initSmoothScrolling,
+            initCardEffects: initCardEffects
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto - DOJA S.A.S - Ponte en contacto con nuestros expertos</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #ffc107;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            background-color: var(--primary-color) !important;
+        }
+
+        .navbar-light .navbar-nav .nav-link {
+            color: white !important;
+        }
+
+        .navbar-light .navbar-nav .nav-link:hover,
+        .navbar-light .navbar-nav .nav-link.active {
+            color: var(--secondary-color) !important;
+        }
+
+        .navbar-light .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .navbar-light .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand img:hover {
+            transform: scale(1.05);
+        }
+
+        .onac-badge {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--primary-color);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* ===== UTILIDADES ===== */
+        .bg-light-custom {
+            background-color: var(--light-bg);
+        }
+
+        .section-title {
+            font-family: "Montserrat", sans-serif;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--secondary-color), #ffb300);
+            border-radius: 2px;
+        }
+
+        .text-primary-custom {
+            color: var(--primary-color) !important;
+        }
+
+        /* ===== BOTONES ===== */
+        .btn-custom-primary {
+            background: linear-gradient(135deg, var(--secondary-color), #ffb300);
+            border: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-custom-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.6);
+            color: var(--dark-text);
+        }
+
+        /* ===== CONTACT CARDS ===== */
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            height: 100%;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(44, 90, 160, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary-color);
+        }
+
+        .contact-card:hover::before {
+            left: 100%;
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), #1e3d72);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-icon i {
+            font-size: 2rem;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(44, 90, 160, 0.3);
+        }
+
+        .contact-card:hover .contact-icon i {
+            transform: rotate(360deg);
+        }
+
+        .contact-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--secondary-color);
+        }
+
+        /* ===== FORMULARIO ===== */
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(44, 90, 160, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(44, 90, 160, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: #6c757d;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), #1e3d72);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, var(--secondary-color), #ffb300);
+            color: var(--dark-text);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        /* ===== MAPA ===== */
+        .map-section {
+            height: 400px;
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(44, 90, 160, 0.1);
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ===== WHATSAPP BUTTON ===== */
+        .whatsapp-float {
+        position: fixed;
+        width: 60px;
+        height: 60px;
+        bottom: 20px;
+        left: 20px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 1.5rem;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        animation: pulse 2s infinite;
+        transition: var(--transition-smooth);
+      }
+
+      .whatsapp-float:hover {
+        background-color: #1da851;
+        color: white;
+        transform: scale(1.1);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+        }
+        70% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+        /* ===== ANIMACIONES ===== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .map-section {
+                height: 300px;
+            }
+        }
+
+        .hover-warning:hover {
+            color: var(--secondary-color) !important;
+            transition: color 0.3s ease;
+        }
+    </style>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Contáctanos en DOJA S.A.S. Expertos en inspección de estaciones de servicio. Teléfono: 311 243 89 79. Bogotá, Colombia." />
+    <meta name="keywords" content="contacto DOJA SAS, inspección estaciones servicio, teléfono, email, Bogotá Colombia" />
+    <meta name="author" content="DOJA S.A.S" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Contacto - DOJA S.A.S" />
+    <meta property="og:description" content="Ponte en contacto con nuestros expertos en inspección de estaciones de servicio." />
+    <meta property="og:type" content="website" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="DOJA S.A.S" />
+            </a>
+
+            <div class="d-none d-lg-flex align-items-center me-4">
+                <span class="onac-badge me-3">
+                    <i class="fas fa-certificate me-1"></i>
+                    ONAC 24-OIN-059
+                </span>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Servicios.html">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Certificaciones.html">Certificaciones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contacto.html">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Información de Contacto -->
+    <section class="py-5 bg-light-custom">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4 animate-on-scroll">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h5 class="mb-3">Teléfono</h5>
+                        <p class="mb-2">
+                            <a href="https://api.whatsapp.com/send?phone=+573112438979" 
+                               class="contact-link" target="_blank">
+                                311 243 89 79
+                            </a>
+                        </p>
+                        <small class="text-muted">Lunes a Viernes<br>08:00 AM - 05:00 PM</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 animate-on-scroll">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h5 class="mb-3">Dirección</h5>
+                        <p class="mb-2">
+                            <a href="#mapa" class="contact-link">
+                                Calle 127 # 48-63 Piso 2<br>
+                                Bogotá - Colombia
+                            </a>
+                        </p>
+                        <small class="text-muted">Oficinas principales</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 animate-on-scroll">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h5 class="mb-3">Email</h5>
+                        <p class="mb-1">
+                            <a href="mailto:gerencia@doja.com.co" class="contact-link">
+                                gerencia@doja.com.co
+                            </a>
+                        </p>
+                        <p class="mb-1">
+                            <a href="mailto:inspecciones@doja.com.co" class="contact-link">
+                                inspecciones@doja.com.co
+                            </a>
+                        </p>
+                        <small class="text-muted">Respuesta en 24 horas</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section id="formulario" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-form animate-on-scroll">
+                        <h2 class="section-title">Ponte en contacto</h2>
+                        <p class="text-center text-muted mb-4">
+                            Un asesor te responderá
+                        </p>
+                        
+                        <form method="post" action="https://formsubmit.co/gerencia@doja.com.co">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="name" class="form-label">Nombre completo</label>
+                                        <input type="text" id="name" name="name" class="form-control" 
+                                               placeholder="Ingresa tu nombre" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" id="email" name="email" class="form-control" 
+                                               placeholder="Ingresa tu email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message" class="form-label">Mensaje</label>
+                                <textarea id="message" name="message" class="form-control" rows="5" 
+                                          placeholder="Ingresa tu mensaje" required></textarea>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn-submit">
+                                    Enviar
+                                </button>
+                            </div>
+                            
+                            <!-- FormSubmit configuration -->
+                            <input type="hidden" name="_next" value="https://doja.com.co/">
+                            <input type="hidden" name="_captcha" value="false">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa -->
+    <section id="mapa" class="py-5 bg-light-custom">
+        <div class="container">
+            <div class="animate-on-scroll">
+                <div class="map-section">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.1411048057326!2d-74.05423018476954!3d4.707737996572714!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sCll%20127%20%2348-63%2C%20Bogot%C3%A1%2C%20Colombia!5e0!3m2!1sen!2sus!4v1623660234437!5m2!1sen!2sus" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 animate-on-scroll">
+                    <h2 class="display-5 fw-bold mb-4">
+                        ¿Necesitas más información?
+                    </h2>
+                    <p class="lead mb-4">
+                        Nuestro equipo de expertos está listo para ayudarte con cualquier consulta 
+                        sobre nuestros servicios especializados.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="https://api.whatsapp.com/send?phone=+573112438979&text=Hola,%20DOJA%20SAS.%20Necesito%20información." 
+                           class="btn btn-warning btn-lg" target="_blank">
+                            <i class="fab fa-whatsapp me-2"></i>
+                            Contactar por WhatsApp
+                        </a>
+                        <a href="mailto:inspecciones@doja.com.co" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-envelope me-2"></i>
+                            Enviar email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="text-warning mb-4">
+                        <i class="fas fa-phone me-2"></i>
+                        Contáctanos
+                    </h5>
+                    <div class="mb-3">
+                        <i class="fas fa-phone me-2 text-warning"></i>
+                        <a href="https://api.whatsapp.com/send?phone=+573112438979" 
+                           class="text-light text-decoration-none" target="_blank">311 243 89 79</a>
+                    </div>
+                    <div class="mb-3">
+                        <i class="fas fa-envelope me-2 text-warning"></i>
+                        <div>
+                            <a href="mailto:inspecciones@doja.com.co" class="text-light text-decoration-none">inspecciones@doja.com.co</a><br>
+                            <a href="mailto:gerencia@doja.com.co" class="text-light text-decoration-none">gerencia@doja.com.co</a><br>
+                            <a href="mailto:CarlosA.Jaimes@doja.com.co" class="text-light text-decoration-none">CarlosA.Jaimes@doja.com.co</a>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <i class="fas fa-map-marker-alt me-2 text-warning"></i>
+                        <span>Calle 127 # 48-63 Piso 2<br>Bogotá - Colombia</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="text-warning mb-4">De interés</h5>
+                    <div class="mb-3">
+                        <h6 class="text-light mb-2">
+                            <a href="https://www.eltiempo.com/noticias/petroleo-en-colombia" 
+                               target="_blank" class="text-light text-decoration-none hover-warning">
+                                Petróleo en Colombia
+                            </a>
+                        </h6>
+                        <small class="text-muted">El Tiempo</small>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="text-light mb-2">
+                            <a href="https://www.larepublica.co/petroleras" 
+                               target="_blank" class="text-light text-decoration-none hover-warning">
+                                Petroleras
+                            </a>
+                        </h6>
+                        <small class="text-muted">La República</small>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="text-warning mb-4">Accesos Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="Index.html" class="text-light text-decoration-none hover-warning">
+                                <i class="fas fa-home me-2 text-warning"></i>
+                                Inicio
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="Servicios.html" class="text-light text-decoration-none hover-warning">
+                                <i class="fas fa-cogs me-2 text-warning"></i>
+                                Servicios
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="Certificaciones.html" class="text-light text-decoration-none hover-warning">
+                                <i class="fas fa-certificate me-2 text-warning"></i>
+                                Certificaciones
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="Contacto.html" class="text-light text-decoration-none hover-warning">
+                                <i class="fas fa-envelope me-2 text-warning"></i>
+                                Contacto
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <h6 class="text-warning mb-2">Síguenos</h6>
+                        <div class="d-flex gap-3">
+                            <a href="https://www.facebook.com/DojaTanknology" target="_blank" 
+                               class="text-light fs-4 hover-warning">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/doja-tanknology-1626921a5" target="_blank" 
+                               class="text-light fs-4 hover-warning">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-light fs-4 hover-warning">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="mailto:gerencia@doja.com.co" class="text-light fs-4 hover-warning">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-secondary">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">
+                        &copy; 2025 DOJA S.A.S. Todos los derechos reservados. Diseñado por SDM
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="politicas.html" class="text-light text-decoration-none me-3 hover-warning">
+                        Política de privacidad
+                    </a>
+                    <a href="index.html" class="text-light text-decoration-none hover-warning">
+                        Volver al inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a
+      href="https://api.whatsapp.com/send?phone=+573112438979&text=Hola,%20DOJA%20SAS.%20Necesito%20información."
+      target="_blank"
+      class="whatsapp-float"
+      title="Contactar por WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // ===== ANIMACIÓN AL HACER SCROLL =====
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        // ===== SMOOTH SCROLLING =====
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const navbarHeight = document.querySelector('.navbar').offsetHeight || 80;
+                        const targetPosition = target.offsetTop - navbarHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // ===== NAVBAR ACTIVO =====
+        function initNavbarActiveState() {
+            window.addEventListener('scroll', function() {
+                let current = '';
+                const sections = document.querySelectorAll('section[id]');
+
+                sections.forEach(section => {
+                    const sectionTop = section.getBoundingClientRect().top;
+                    if (sectionTop <= 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // ===== VALIDACIÓN DEL FORMULARIO =====
+        function initFormValidation() {
+            const form = document.querySelector('form');
+            const submitBtn = document.querySelector('.btn-submit');
+            
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const requiredFields = form.querySelectorAll('[required]');
+                    let isValid = true;
+                    
+                    requiredFields.forEach(field => {
+                        if (!field.value.trim()) {
+                            isValid = false;
+                            field.style.borderColor = '#dc3545';
+                        } else {
+                            field.style.borderColor = '#28a745';
+                        }
+                    });
+                    
+                    if (isValid) {
+                        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Enviando...';
+                        submitBtn.disabled = true;
+                    } else {
+                        e.preventDefault();
+                        alert('Por favor, completa todos los campos obligatorios.');
+                    }
+                });
+                
+                // Limpiar estilos de error al escribir
+                const inputs = form.querySelectorAll('input, textarea');
+                inputs.forEach(input => {
+                    input.addEventListener('input', function() {
+                        if (this.value.trim()) {
+                            this.style.borderColor = '#28a745';
+                        } else if (this.hasAttribute('required')) {
+                            this.style.borderColor = '#dc3545';
+                        } else {
+                            this.style.borderColor = '#e9ecef';
+                        }
+                    });
+                });
+            }
+        }
+
+        // ===== EFECTOS HOVER PARA TARJETAS =====
+        function initCardEffects() {
+            document.querySelectorAll('.contact-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        }
+
+        // ===== ANIMACIÓN DE ICONOS =====
+        function initIconEffects() {
+            document.querySelectorAll('.contact-icon').forEach(icon => {
+                icon.addEventListener('mouseenter', function() {
+                    const iconElement = this.querySelector('i');
+                    if (iconElement) {
+                        iconElement.style.transform = 'rotate(360deg)';
+                        iconElement.style.transition = 'transform 0.6s ease';
+                    }
+                });
+
+                icon.addEventListener('mouseleave', function() {
+                    const iconElement = this.querySelector('i');
+                    if (iconElement) {
+                        iconElement.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+        }
+
+        // ===== TRACKING DE EVENTOS =====
+        function initContactTracking() {
+            // Tracking de clicks en WhatsApp
+            document.querySelectorAll('a[href*="whatsapp"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const context = this.closest('section')?.id || 'general';
+                    
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'whatsapp_click', {
+                            event_category: 'contact',
+                            event_label: context
+                        });
+                    }
+                    
+                    console.log(`WhatsApp clicked from: ${context}`);
+                });
+            });
+            
+            // Tracking de envío de formulario
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function() {
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'form_submit', {
+                            event_category: 'contact',
+                            event_label: 'contact_form'
+                        });
+                    }
+                    
+                    console.log('Contact form submitted');
+                });
+            }
+        }
+
+        // ===== INICIALIZACIÓN =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Funciones principales
+            initSmoothScrolling();
+            initNavbarActiveState();
+            initFormValidation();
+            
+            // Efectos visuales
+            initCardEffects();
+            initIconEffects();
+            
+            // Características adicionales
+            initContactTracking();
+            
+            // Animación inicial
+            animateOnScroll();
+            
+            console.log('Contact page initialized successfully');
+        });
+
+        // Event listeners
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Exportar funciones útiles
+        window.DOJAContact = {
+            animateOnScroll: animateOnScroll,
+            initSmoothScrolling: initSmoothScrolling,
+            initFormValidation: initFormValidation
+        };
+    </script>
+</body>
+</html>

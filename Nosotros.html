@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Nosotros - DOJA S.A.S - Expertos en Tecnologías de Tanques Subterráneos
+    </title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <style>
+      :root {
+        --primary-color: #2c5aa0;
+        --secondary-color: #ffc107;
+        --light-bg: #f8f9fa;
+        --dark-text: #2c3e50;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: var(--dark-text);
+      }
+
+      /* ===== NAVBAR ===== */
+      .navbar {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        background-color: var(--primary-color) !important;
+      }
+
+      .navbar-light .navbar-nav .nav-link {
+        color: white !important;
+      }
+
+      .navbar-light .navbar-nav .nav-link:hover,
+      .navbar-light .navbar-nav .nav-link.active {
+        color: var(--secondary-color) !important;
+      }
+
+      .navbar-light .navbar-toggler {
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .navbar-light .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      }
+
+      .navbar-brand img {
+        height: 50px;
+        transition: transform 0.3s ease;
+      }
+
+      .navbar-brand img:hover {
+        transform: scale(1.05);
+      }
+
+      .onac-badge {
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--primary-color);
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 2px solid var(--primary-color);
+      }
+
+      .nav-link {
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: var(--secondary-color);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* ===== BREADCRUMB ===== */
+      .breadcrumb-custom {
+        background: var(--light-bg);
+        padding: 1rem 0;
+        margin-bottom: 0;
+      }
+
+      .breadcrumb-custom .breadcrumb {
+        background: none;
+        margin-bottom: 0;
+      }
+
+      .breadcrumb-custom .breadcrumb-item a {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .breadcrumb-custom .breadcrumb-item.active {
+        color: #6c757d;
+      }
+
+      /* ===== HERO SECTION ===== */
+      .about-hero {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        padding: 8rem 0 5rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .about-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        opacity: 0.3;
+      }
+
+      .about-hero .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ===== BOTONES ===== */
+      .btn-custom-primary {
+        background: linear-gradient(135deg, var(--secondary-color), #ffb300);
+        border: none;
+        color: var(--dark-text);
+        font-weight: 600;
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+      }
+
+      .btn-custom-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 193, 7, 0.6);
+        color: var(--dark-text);
+      }
+
+      .btn-outline-custom {
+        border: 2px solid white;
+        color: white;
+        font-weight: 600;
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-outline-custom:hover {
+        background: white;
+        color: var(--primary-color);
+        transform: translateY(-2px);
+      }
+
+      /* ===== UTILIDADES ===== */
+      .bg-light-custom {
+        background-color: var(--light-bg);
+      }
+
+      .section-title {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 3rem;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(135deg, var(--secondary-color), #ffb300);
+        border-radius: 2px;
+      }
+
+      .section-title.text-start::after {
+        left: 0;
+        transform: none;
+      }
+
+      .text-primary-custom {
+        color: var(--primary-color) !important;
+      }
+
+      /* ===== TABS ===== */
+      .nav-pills .nav-link {
+        border-radius: 25px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        margin-right: 0.5rem;
+        border: 2px solid transparent;
+      }
+
+      .nav-pills .nav-link:not(.active) {
+        color: var(--primary-color);
+        background: white;
+        border-color: var(--primary-color);
+      }
+
+      .nav-pills .nav-link:not(.active):hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .nav-pills .nav-link.active {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+      }
+
+      .tab-content-custom {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      /* ===== PROGRESS BARS ===== */
+      .progress-custom {
+        height: 10px;
+        background: #e9ecef;
+        border-radius: 50px;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+      }
+
+      .progress-bar-custom {
+        background: linear-gradient(135deg, var(--primary-color), #1e3d72);
+        height: 100%;
+        border-radius: 50px;
+        transition: width 2s ease-in-out;
+        position: relative;
+      }
+
+      .progress-bar-custom::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        animation: shimmer 2s infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      /* ===== COUNTER SECTION ===== */
+      .counter-section {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .counter-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+      }
+
+      .counter-section .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .counter-card {
+        text-align: center;
+        padding: 2rem 1rem;
+      }
+
+      .counter-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--secondary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .counter-title {
+        font-size: 1.1rem;
+        font-weight: 500;
+        margin-bottom: 0;
+      }
+
+      /* ===== TESTIMONIALS ===== */
+      .testimonial-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin: 1rem;
+        text-align: center;
+        position: relative;
+      }
+
+      .testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 4rem;
+        color: var(--secondary-color);
+        font-family: serif;
+      }
+
+      .testimonial-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        border: 4px solid var(--secondary-color);
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 1.5rem;
+        color: #6c757d;
+      }
+
+      .testimonial-author {
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .testimonial-company {
+        color: var(--secondary-color);
+        font-size: 0.9rem;
+      }
+
+      /* ===== WHATSAPP BUTTON ===== */
+      .whatsapp-float {
+        position: fixed;
+        width: 60px;
+        height: 60px;
+        bottom: 20px;
+        left: 20px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 1.5rem;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        animation: pulse 2s infinite;
+        transition: var(--transition-smooth);
+      }
+
+      .whatsapp-float:hover {
+        background-color: #1da851;
+        color: white;
+        transform: scale(1.1);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+        }
+        70% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      /* ===== ANIMACIONES ===== */
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+      }
+
+      .animate-on-scroll.animated {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== RESPONSIVE DESIGN ===== */
+      @media (max-width: 768px) {
+        .about-hero {
+          padding: 6rem 0 4rem;
+        }
+
+        .counter-number {
+          font-size: 2.5rem;
+        }
+      }
+
+      .hover-warning:hover {
+        color: var(--secondary-color) !important;
+        transition: color 0.3s ease;
+      }
+
+      /* ===== CUSTOM IMAGE STYLES ===== */
+      .custom-img {
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .custom-img:hover {
+        transform: scale(1.05);
+      }
+    </style>
+
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="Conoce DOJA S.A.S: 27 años de experiencia en tecnologías avanzadas para tanques subterráneos de combustible. Socios de Tanknology Inc. y Wolf Tank Adisa."
+    />
+    <meta
+      name="keywords"
+      content="DOJA SAS nosotros, experiencia tanques combustible, Tanknology Inc, Wolf Tank Adisa, inspección estaciones servicio"
+    />
+    <meta name="author" content="DOJA S.A.S" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Nosotros - DOJA S.A.S" />
+    <meta
+      property="og:description"
+      content="27 años de experiencia en tecnologías avanzadas para tanques subterráneos de combustible."
+    />
+    <meta property="og:type" content="website" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="Index.html">
+          <img src="images/logo.png" alt="DOJA S.A.S" />
+        </a>
+
+        <div class="d-none d-lg-flex align-items-center me-4">
+          <span class="onac-badge me-3">
+            <i class="fas fa-certificate me-1"></i>
+            ONAC 24-OIN-059
+          </span>
+        </div>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="Index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="Nosotros.html">Nosotros</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Servicios.html">Servicios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#clientes">Clientes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Contacto.html">Contacto</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-custom">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="Index.html">
+                <i class="fas fa-home me-1"></i>
+                Inicio
+              </a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Nosotros</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+      <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-4 animate-on-scroll">
+          ¿Por qué <span class="text-warning">elegirnos?</span>
+        </h1>
+        <p class="lead mb-4 animate-on-scroll">
+          Con más de 27 años de experiencia, en DOJA S.A.S ofrecemos soluciones técnicas avanzadas para Estaciones de Servicio y el sector industrial. Contamos con personal calificado, equipos de última tecnología y un fuerte compromiso con la calidad, la seguridad y el cumplimiento normativo.
+          <br />para el cuidado de tanques subterráneos de combustible
+        </p>
+        <div class="animate-on-scroll">
+          <a
+            href="https://api.whatsapp.com/send?phone=+573112438979&text=Hola,%20DOJA%20SAS.%20Necesito%20información."
+            class="btn btn-custom-primary btn-lg me-3"
+            target="_blank"
+          >
+            <i class="fab fa-whatsapp me-2"></i>
+            Hablar con un asesor
+          </a>
+          <a href="#experiencia" class="btn btn-outline-custom btn-lg">
+            <i class="fas fa-arrow-down me-2"></i>
+            Conoce más
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ¿Por qué elegirnos? -->
+    <section id="experiencia" class="py-5 bg-light-custom">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-5 mb-4 mb-lg-0">
+            <img
+              src="images/Personal.jpg"
+              alt="Equipo DOJA"
+              class="img-fluid custom-img animate-on-scroll"
+            />
+          </div>
+          <div class="col-lg-7 animate-on-scroll">
+            <h2 class="section-title text-start">¿Por qué elegirnos?</h2>
+
+            <ul class="nav nav-pills mb-4" id="pills-tab" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  id="pills-experiencia-tab"
+                  data-bs-toggle="pill"
+                  data-bs-target="#pills-experiencia"
+                  type="button"
+                >
+                  Experiencia
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="pills-indices-tab"
+                  data-bs-toggle="pill"
+                  data-bs-target="#pills-indices"
+                  type="button"
+                >
+                  Índices
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="pills-mision-tab"
+                  data-bs-toggle="pill"
+                  data-bs-target="#pills-mision"
+                  type="button"
+                >
+                  Misión
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content tab-content-custom" id="pills-tabContent">
+              <div class="tab-pane fade show active" id="pills-experiencia">
+                <p class="mb-4">
+                  Brindar servicios confiables, seguros y técnicamente competentes, aplicando tecnologías avanzadas que garanticen instalaciones duraderas y normativamente conformes, con un enfoque en la eficiencia y la satisfacción del cliente.
+                </p>
+
+                <!-- Progress Bars -->
+                <div class="mb-3">
+                  <div class="progress-label">
+                    <span>Personal Capacitado</span>
+                    <span>100%</span>
+                  </div>
+                  <div class="progress-custom">
+                    <div class="progress-bar-custom" style="width: 100%"></div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="progress-label">
+                    <span>Última Tecnología</span>
+                    <span>100%</span>
+                  </div>
+                  <div class="progress-custom">
+                    <div class="progress-bar-custom" style="width: 100%"></div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="progress-label">
+                    <span>Acompañamiento</span>
+                    <span>100%</span>
+                  </div>
+                  <div class="progress-custom">
+                    <div class="progress-bar-custom" style="width: 100%"></div>
+                  </div>
+                </div>
+
+                <span class="onac-badge">
+                  <i class="fas fa-certificate me-1"></i>
+                  ONAC 24-OIN-059
+                </span>
+              </div>
+
+              <div class="tab-pane fade" id="pills-indices">
+                <div class="row text-center">
+                  <div class="col-md-4 mb-4">
+                    <div class="counter-card">
+                      <div class="counter-number">99.9%</div>
+                      <h6 class="counter-title text-dark">Satisfacción</h6>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-4">
+                    <div class="counter-card">
+                      <div class="counter-number">99.9%</div>
+                      <h6 class="counter-title text-dark">Seguridad</h6>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-4">
+                    <div class="counter-card">
+                      <div class="counter-number">99.9%</div>
+                      <h6 class="counter-title text-dark">Eficiencia</h6>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 justify-content-center">
+                  <a
+                    href="https://api.whatsapp.com/send?phone=+573112438979&text=Hola,%20DOJA%20SAS.%20Necesito%20información."
+                    class="btn btn-custom-primary"
+                    target="_blank"
+                  >
+                    <i class="fab fa-whatsapp me-2"></i>
+                    Hablar con un asesor
+                  </a>
+                  <a href="#testimonios" class="btn btn-outline-custom">
+                    Leer más
+                  </a>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="pills-mision">
+                <h5 class="text-primary mb-3">Nuestra Misión</h5>
+                <p class="mb-4">
+                  Nuestra misión es prolongar la vida útil de los tanques de
+                  combustible mediante tecnologías avanzadas y seguras.
+                  Ofrecemos soluciones innovadoras y eficientes que garantizan
+                  la durabilidad y el buen funcionamiento de las instalaciones,
+                  asegurando un servicio de calidad y confianza para nuestros
+                  clientes.
+                </p>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <ul class="list-unstyled">
+                      <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Prolongación de la vida útil de tanques
+                      </li>
+                      <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Tecnologías avanzadas y seguras
+                      </li>
+                      <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Soluciones innovadoras y eficientes
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="col-md-6">
+                    <ul class="list-unstyled">
+                      <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Reducción de costos de mantenimiento
+                      </li>
+                      <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Compromiso con la seguridad ambiental
+                      </li>
+                      <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Satisfacción garantizada del cliente
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                  <a
+                    href="https://api.whatsapp.com/send?phone=+573112438979&text=Hola,%20DOJA%20SAS.%20Necesito%20información."
+                    class="btn btn-custom-primary"
+                    target="_blank"
+                  >
+                    <i class="fab fa-whatsapp me-2"></i>
+                    Hablar con un asesor
+                  </a>
+                  <a
+                    href="brochure.pdf"
+                    class="btn btn-outline-custom"
+                    download
+                    target="_blank"
+                  >
+                    <i class="fas fa-download me-2"></i>
+                    Descargar brochure
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="py-5">
+      <div class="container">
+        <h2 class="section-title text-center animate-on-scroll">
+          Lo que dicen nuestros clientes
+        </h2>
+
+        <div class="row g-4">
+          <div class="col-md-4 animate-on-scroll">
+            <div class="testimonial-card">
+              <img
+                src="images/Terpel.jpg"
+                alt="Cliente Terpel"
+                class="testimonial-avatar"
+              />
+              <p class="testimonial-text">
+                "El equipo de Doja Tanknology ha sido excepcional en prolongar
+                la vida útil de nuestros tanques de combustible. Su tecnología
+                avanzada y enfoque profesional nos han dado la confianza que
+                necesitábamos para operar sin preocupaciones."
+              </p>
+              <h6 class="testimonial-author">Terpel</h6>
+              <p class="testimonial-company">Cliente Regular</p>
+            </div>
+          </div>
+
+          <div class="col-md-4 animate-on-scroll">
+            <div class="testimonial-card">
+              <img
+                src="images/Chevron.jpg"
+                alt="Cliente Chevron"
+                class="testimonial-avatar"
+              />
+              <p class="testimonial-text">
+                "Gracias a Doja Tanknology, hemos reducido significativamente
+                los costos de mantenimiento de nuestros tanques. La atención al
+                cliente y el soporte técnico que ofrecen son insuperables. No
+                podríamos estar más satisfechos con sus servicios."
+              </p>
+              <h6 class="testimonial-author">Chevron</h6>
+              <p class="testimonial-company">Cliente Regular</p>
+            </div>
+          </div>
+
+          <div class="col-md-4 animate-on-scroll">
+            <div class="testimonial-card">
+              <img
+                src="images/Primax.jpg"
+                alt="Cliente Primax"
+                class="testimonial-avatar"
+              />
+              <p class="testimonial-text">
+                "La experiencia y el conocimiento de Doja Tanknology se reflejan
+                en cada proyecto que realizan. Sus soluciones innovadoras han
+                mejorado la seguridad y eficiencia de nuestras instalaciones.
+                Sin duda, son los mejores en el mercado."
+              </p>
+              <h6 class="testimonial-author">Primax</h6>
+              <p class="testimonial-company">Cliente Regular</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contadores -->
+    <section class="counter-section py-5">
+      <div class="container">
+        <div class="row g-4 text-center">
+          <div class="col-sm-6 col-lg-3 animate-on-scroll">
+            <div class="counter-card">
+              <div class="counter-number" data-count="27">0</div>
+              <h5 class="counter-title">Años de servicio</h5>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 animate-on-scroll">
+            <div class="counter-card">
+              <div class="counter-number" data-count="3000">0</div>
+              <h5 class="counter-title">Tanques atendidos</h5>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 animate-on-scroll">
+            <div class="counter-card">
+              <div class="counter-number" data-count="1000">0</div>
+              <h5 class="counter-title">Clientes</h5>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 animate-on-scroll">
+            <div class="counter-card">
+              <div class="counter-number" data-count="5">0</div>
+              <h5 class="counter-title">Índice de satisfacción</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+      <div class="container text-center">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 animate-on-scroll">
+            <h2 class="display-5 fw-bold mb-4">Compromiso con la excelencia</h2>
+            <p class="lead mb-4">
+              En DOJA S.A.S estamos comprometidos con la prolongación de la vida
+              útil de sus tanques mediante tecnologías avanzadas y un servicio
+              excepcional.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a
+                href="https://api.whatsapp.com/send?phone=+573112438979&text=Hola,%20DOJA%20SAS.%20Necesito%20información."
+                class="btn btn-warning btn-lg"
+                target="_blank"
+              >
+                <i class="fab fa-whatsapp me-2"></i>
+                Contactar ahora
+              </a>
+              <a href="servicios.html" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-cogs me-2"></i>
+                Ver servicios
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="py-5 bg-dark text-light">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h5 class="text-warning mb-4">
+              <i class="fas fa-phone me-2"></i>
+              Contáctanos
+            </h5>
+            <div class="mb-3">
+              <i class="fas fa-phone me-2 text-warning"></i>
+              <a
+                href="https://api.whatsapp.com/send?phone=+573112438979"
+                class="text-white text-decoration-none"
+                target="_blank"
+                >311 243 89 79</a
+              >
+            </div>
+            <div class="mb-3">
+              <i class="fas fa-envelope me-2 text-warning"></i>
+              <div>
+                <a
+                  href="mailto:inspecciones@doja.com.co"
+                  class="text-white text-decoration-none"
+                  >inspecciones@doja.com.co</a
+                ><br />
+                <a
+                  href="mailto:gerencia@doja.com.co"
+                  class="text-white text-decoration-none"
+                  >gerencia@doja.com.co</a
+                ><br />
+                <a
+                  href="mailto:CarlosA.Jaimes@doja.com.co"
+                  class="text-white text-decoration-none"
+                  >CarlosA.Jaimes@doja.com.co</a
+                >
+              </div>
+            </div>
+            <div class="mb-3">
+              <i class="fas fa-map-marker-alt me-2 text-warning"></i>
+              <span>Calle 127 # 48-63 Piso 2<br />Bogotá - Colombia</span>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <h5 class="text-warning mb-4">De interés</h5>
+            <div class="mb-3">
+              <h6 class="text-white mb-2">
+                <a
+                  href="https://www.eltiempo.com/noticias/petroleo-en-colombia"
+                  target="_blank"
+                  class="text-white text-decoration-none hover-warning"
+                >
+                  Petróleo en Colombia
+                </a>
+              </h6>
+              <small class="text-muted">El Tiempo</small>
+            </div>
+            <div class="mb-3">
+              <h6 class="text-white mb-2">
+                <a
+                  href="https://www.larepublica.co/petroleras"
+                  target="_blank"
+                  class="text-white text-decoration-none hover-warning"
+                >
+                  Petroleras
+                </a>
+              </h6>
+              <small class="text-muted">La República</small>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <h5 class="text-warning mb-4">Accesos Rápidos</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a
+                  href="index.html#inicio"
+                  class="text-white text-decoration-none hover-warning"
+                >
+                  <i class="fas fa-home me-2 text-warning"></i>
+                  Inicio
+                </a>
+              </li>
+              <li class="mb-2">
+                <a
+                  href="nosotros.html"
+                  class="text-white text-decoration-none hover-warning"
+                >
+                  <i class="fas fa-users me-2 text-warning"></i>
+                  Nosotros
+                </a>
+              </li>
+              <li class="mb-2">
+                <a
+                  href="servicios.html"
+                  class="text-white text-decoration-none hover-warning"
+                >
+                  <i class="fas fa-cogs me-2 text-warning"></i>
+                  Servicios
+                </a>
+              </li>
+              <li class="mb-2">
+                <a
+                  href="index.html#clientes"
+                  class="text-white text-decoration-none hover-warning"
+                >
+                  <i class="fas fa-handshake me-2 text-warning"></i>
+                  Clientes
+                </a>
+              </li>
+              <li class="mb-2">
+                <a
+                  href="index.html#contacto"
+                  class="text-white text-decoration-none hover-warning"
+                >
+                  <i class="fas fa-envelope me-2 text-warning"></i>
+                  Contacto
+                </a>
+              </li>
+            </ul>
+
+            <div class="mt-4">
+              <h6 class="text-warning mb-2">Síguenos</h6>
+              <div class="d-flex gap-3">
+                <a
+                  href="https://www.facebook.com/DojaTanknology"
+                  target="_blank"
+                  class="text-white fs-4 hover-warning"
+                >
+                  <i class="fab fa-facebook"></i>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/doja-tanknology-1626921a5"
+                  target="_blank"
+                  class="text-white fs-4 hover-warning"
+                >
+                  <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="text-white fs-4 hover-warning">
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a
+                  href="mailto:gerencia@doja.com.co"
+                  class="text-white fs-4 hover-warning"
+                >
+                  <i class="fas fa-envelope"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4 border-secondary" />
+
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">
+              &copy; 2025 DOJA S.A.S. Todos los derechos reservados. Diseñado
+              por SDM
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <a
+              href="politicas.html"
+              class="text-white text-decoration-none me-3 hover-warning"
+            >
+              Política de privacidad
+            </a>
+            <a
+              href="index.html"
+              class="text-white text-decoration-none hover-warning"
+            >
+              Volver al inicio
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a
+      href="https://api.whatsapp.com/send?phone=+573112438979&text=Hola,%20DOJA%20SAS.%20Necesito%20información."
+      target="_blank"
+      class="whatsapp-float"
+      title="Contactar por WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+      // ===== ANIMACIÓN AL HACER SCROLL =====
+      function animateOnScroll() {
+        const elements = document.querySelectorAll(".animate-on-scroll");
+        elements.forEach((element) => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementVisible = 150;
+
+          if (elementTop < window.innerHeight - elementVisible) {
+            element.classList.add("animated");
+          }
+        });
+      }
+
+      // ===== SMOOTH SCROLLING =====
+      function initSmoothScrolling() {
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+              const navbarHeight =
+                document.querySelector(".navbar").offsetHeight || 80;
+              const targetPosition = target.offsetTop - navbarHeight - 20;
+
+              window.scrollTo({
+                top: targetPosition,
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+      }
+
+      // ===== CONTADOR ANIMADO =====
+      function animateCounters() {
+        const counters = document.querySelectorAll(
+          ".counter-number[data-count]"
+        );
+
+        counters.forEach((counter) => {
+          const target = parseInt(counter.getAttribute("data-count"));
+          const duration = 2000;
+          const step = target / (duration / 16);
+          let current = 0;
+
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              counter.textContent = target.toLocaleString();
+              clearInterval(timer);
+            } else {
+              counter.textContent = Math.floor(current).toLocaleString();
+            }
+          }, 16);
+        });
+      }
+
+      // ===== NAVBAR ACTIVO =====
+      function initNavbarActiveState() {
+        window.addEventListener("scroll", function () {
+          let current = "";
+          const sections = document.querySelectorAll("section[id]");
+
+          sections.forEach((section) => {
+            const sectionTop = section.getBoundingClientRect().top;
+            if (sectionTop <= 100) {
+              current = section.getAttribute("id");
+            }
+          });
+
+          document.querySelectorAll(".nav-link").forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === "#" + current) {
+              link.classList.add("active");
+            }
+          });
+        });
+      }
+
+      // ===== ANIMACIÓN DE PROGRESS BARS =====
+      function animateProgressBars() {
+        const progressBars = document.querySelectorAll(".progress-bar-custom");
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const progressBar = entry.target;
+              const width = progressBar.style.width;
+              progressBar.style.width = "0%";
+
+              setTimeout(() => {
+                progressBar.style.width = width;
+              }, 200);
+
+              observer.unobserve(progressBar);
+            }
+          });
+        });
+
+        progressBars.forEach((bar) => observer.observe(bar));
+      }
+
+      // ===== INICIALIZACIÓN =====
+      document.addEventListener("DOMContentLoaded", function () {
+        // Inicializar smooth scrolling
+        initSmoothScrolling();
+
+        // Inicializar estado activo del navbar
+        initNavbarActiveState();
+
+        // Inicializar animación de progress bars
+        animateProgressBars();
+
+        // Animación inicial
+        animateOnScroll();
+
+        // Inicializar contador cuando sea visible
+        const counterSection = document.querySelector(".counter-section");
+        const counterObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounters();
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        });
+
+        if (counterSection) {
+          counterObserver.observe(counterSection);
+        }
+
+        console.log("About page initialized successfully");
+      });
+
+      // Event listeners
+      window.addEventListener("scroll", animateOnScroll);
+
+      // Exportar funciones útiles
+      window.DOJAAbout = {
+        animateOnScroll: animateOnScroll,
+        animateCounters: animateCounters,
+        initSmoothScrolling: initSmoothScrolling,
+      };
+    </script>
+  </body>
+</html>
